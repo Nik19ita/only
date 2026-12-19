@@ -4,7 +4,6 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import prettierPlugin from "eslint-plugin-prettier";
 import eslintReact from "eslint-plugin-react";
 import eslintReactHooks from "eslint-plugin-react-hooks";
-import eslintReactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -15,7 +14,6 @@ export default tseslint.config(
       "@typescript-eslint": tseslint.plugin,
       react: eslintReact,
       "react-hooks": eslintReactHooks,
-      "react-refresh": eslintReactRefresh,
       prettier: prettierPlugin,
     },
   },
@@ -38,15 +36,12 @@ export default tseslint.config(
   },
   {
     files: ["**/*.{ts,tsx}"],
+    settings: { react: { version: "detect" } },
     rules: {
       ...prettierPlugin.configs.recommended.rules,
       ...eslintConfigPrettier.rules,
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
       "prefer-const": "error",
       "react/jsx-curly-brace-presence": [
         "warn",

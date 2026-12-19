@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-
 import DateNumber from "../DateNumber/DateNumber";
 import styles from "./Dates.module.scss";
 

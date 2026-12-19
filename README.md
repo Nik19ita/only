@@ -5,3 +5,4 @@
 2. **Gsap**, **Framer Motion** для создания анимаций.
 
 Основной стек: **React** + **Redux Toolkit**.
+

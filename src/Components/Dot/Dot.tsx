@@ -19,7 +19,7 @@ const Dot: FC<IDotProps> = ({ number }) => {
     (state) => state.project,
   );
 
-  const refDot = useRef<HTMLDivElement>(null);
+  const refDot = useRef<HTMLButtonElement>(null);
   const degRotate = number * 60 - 120;
 
   useEffect(() => {
@@ -52,21 +52,24 @@ const Dot: FC<IDotProps> = ({ number }) => {
   };
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={`Перейти к периоду ${number}`}
+      aria-current={activePage === number ? "step" : undefined}
       className={styles.wrapper}
       style={{ transform: `rotate(${degRotate}deg) translateX(266px)` }}
       onClick={onClick}
       ref={refDot}
     >
-      <div
+      <span
         className={styles.dot}
         style={{
           rotate: `${-degRotate - plusDegRotation}deg`,
         }}
       >
         {number}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 };
 

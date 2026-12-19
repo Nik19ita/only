@@ -4,11 +4,12 @@
   position: absolute;
   display: flex;
   left: 0;
-  width: 500px;
+  width: min(500px, 42%);
   cursor: default;
 
-  @media (max-width: 480px) {
-    left: 20px;
+  @media (max-width: 1023px) {
+    left: var(--page-gutter);
+    width: calc(100% - 2 * var(--page-gutter));
   }
 }
 
@@ -17,7 +18,7 @@
   margin-right: 78px;
   background-image: linear-gradient(#3877ee -5%, #ef5da8 85%);
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
     display: none;
   }
 }
@@ -29,9 +30,13 @@
   text-align: left;
   color: $color-main;
 
-  @media (max-width: 480px) {
-    width: 30%;
+  @media (max-width: 1023px) {
+    width: auto;
+    font-size: clamp(24px, 4vw, 40px);
+    line-height: 1.15;
+  }
+
+  @media (max-width: 599px) {
     font-size: 20px;
-    line-height: 20px;
   }
 }

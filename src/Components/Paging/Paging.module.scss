@@ -4,11 +4,15 @@
   position: absolute;
   display: flex;
   flex-direction: column;
-  top: 697px;
+  top: 790px;
 
-  @media (max-width: 480px) {
-    bottom: 13px;
-    top: auto;
+  @media (max-width: 1023px) {
+    left: var(--page-gutter);
+    top: 360px;
+  }
+
+  @media (max-width: 599px) {
+    top: 310px;
   }
 }
 

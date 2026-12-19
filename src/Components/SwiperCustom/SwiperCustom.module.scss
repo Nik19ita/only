@@ -2,25 +2,31 @@
 
 .my-swipper {
   position: absolute;
-  bottom: 104px;
-  width: calc(100% - 78px - 160px);
+  top: 900px;
+  left: var(--page-gutter);
+  width: calc(100% - var(--page-gutter) - var(--right-gutter));
   height: 135px;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
     bottom: auto;
-    top: 313px;
-    width: calc(100% - 40px);
-    height: 114px;
+    top: 470px;
+    height: 240px;
+  }
+
+  @media (max-width: 599px) {
+    top: 410px;
+    height: 170px;
   }
 }
 
 .swiper {
-  width: 100%;
+  width: calc(100% - 128px);
   height: 100%;
+  margin: 0 auto;
   cursor: pointer;
 
-  @media (max-width: 480px) {
-    padding-bottom: 230px;
+  @media (max-width: 1023px) {
+    width: 100%;
   }
 }
 
@@ -29,9 +35,14 @@
   margin-right: 80px;
   cursor: grab;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
+    width: min(45%, 300px);
+    margin-right: 24px;
+  }
+
+  @media (max-width: 599px) {
     width: 80%;
-    margin-right: 30px;
+    margin-right: 20px;
 
     &:last-child {
       margin-right: auto;
@@ -40,7 +51,7 @@
 }
 
 .next-slide {
-  @media (max-width: 480px) {
+  @media (max-width: 599px) {
     opacity: 0.5;
   }
 }
@@ -49,7 +60,7 @@
   display: none;
   animation: swiper 1s 1;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
     display: block;
   }
 }
@@ -65,12 +76,17 @@
 }
 
 .paragraf {
-  font-family: PT Sans;
+  font-family: "PTSans", sans-serif;
   font-size: 20px;
   font-weight: 400;
   line-height: 30px;
   text-align: left;
   color: $color-black;
+
+  @media (max-width: 599px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
 }
 
 .button {
@@ -88,17 +104,17 @@
   z-index: 10;
   cursor: pointer;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
     display: none;
   }
 }
 
 .button-next {
-  right: -110px;
+  right: 0;
 }
 
 .button-prev {
-  left: -60px;
+  left: 0;
 }
 
 .button-disabled {

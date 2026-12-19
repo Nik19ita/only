@@ -1,7 +1,7 @@
 @import "../../assets/styles/globals.scss";
 
 .date {
-  margin-right: 50px;
+  margin-right: clamp(12px, 3.5vw, 50px);
   font-size: 200px;
   font-weight: 700;
   line-height: 160px;
@@ -9,9 +9,14 @@
   text-align: center;
   cursor: default;
 
-  @media (max-width: 480px) {
+  @media (max-width: 1023px) {
+    font-size: clamp(80px, 16vw, 150px);
+    line-height: 1;
+  }
+
+  @media (max-width: 599px) {
     font-size: 56px;
-    line-height: 72.46px;
+    line-height: 72px;
   }
 }
 

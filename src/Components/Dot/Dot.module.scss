@@ -7,6 +7,9 @@
   top: 261px;
   left: 261px;
   cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
 
   .dot {
     position: relative;
@@ -26,7 +29,15 @@
     background-color: white;
   }
 
-  &:hover:not(:focus-visible) .dot {
+  @media (hover: hover) {
+    &:hover .dot {
+      width: 45px;
+      height: 45px;
+      border: 1px solid $color-black;
+    }
+  }
+
+  &:focus-visible .dot {
     width: 45px;
     height: 45px;
     border: 1px solid $color-black;

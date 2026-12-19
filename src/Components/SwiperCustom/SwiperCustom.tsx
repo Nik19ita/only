@@ -1,4 +1,3 @@
-/* eslint-disable react/function-component-definition */
 import { FC, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Arrow from "../../assets/img/arrow-swiper.svg?react";
@@ -63,12 +62,16 @@ const SwipperCustom: FC<ISwipperCustomProps> = ({ activePage }) => {
         )}
       </Swiper>
       <button
+        type="button"
+        aria-label="Предыдущий год"
         ref={prevRef}
         className={[styles.button, styles["button-prev"]].join(" ")}
       >
         <Arrow className={styles["arrow-prev"]} />
       </button>
       <button
+        type="button"
+        aria-label="Следующий год"
         ref={nextRef}
         className={[styles.button, styles["button-next"]].join(" ")}
       >

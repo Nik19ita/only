@@ -22,6 +22,8 @@ const ButtonToggle: FC<IButtonToggleProps> = ({
 
   return (
     <button
+      type="button"
+      aria-label={type === "forward" ? "Следующий период" : "Предыдущий период"}
       className={[styles.button, buttonState].join(" ")}
       onClick={onClick}
       disabled={disabled}

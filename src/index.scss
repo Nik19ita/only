@@ -2,14 +2,26 @@
 @import "./assets/styles/globals.scss";
 
 @font-face {
-  font-family: "TTNorms";
-  src:
-    local("TTNormsMedium"),
-    url("/fonts/TTNormsMedium.woff2") format("woff2");
+  font-family: "PTSans";
+  src: url("./assets/fonts/PTSansRegular.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
-  font-weight: 500;
-  font-style: normal;
 }
+
+@font-face {
+  font-family: "PTSans";
+  src: url("./assets/fonts/PTSansBold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BebasNeue";
+  src: url("./assets/fonts/BebasNeueRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -18,8 +30,14 @@
   padding: 0;
 }
 
-::-webkit-scrollbar {
-  display: none;
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #3877ee;
+  outline-offset: 3px;
 }
 
 body {
@@ -28,20 +46,29 @@ body {
 }
 
 #root {
+  --page-gutter: clamp(32px, 5.4vw, 78px);
+  --right-gutter: clamp(32px, 8vw, 160px);
   position: relative;
   display: flex;
   flex-direction: column;
   max-width: 1440px;
-  height: 1080px;
+  min-height: 1130px;
   margin: 0 auto;
-  padding: 170px 160px 104px 78px;
+  padding: 170px var(--right-gutter) 104px var(--page-gutter);
   border-right: 1px solid $color-border;
   border-left: 1px solid $color-border;
   background-color: #f4f5f9;
 
-  @media (max-width: 480px) {
-    padding: 59px 20px 32px;
+  @media (max-width: 1023px) {
+    --page-gutter: clamp(20px, 5vw, 48px);
+    --right-gutter: var(--page-gutter);
+    min-height: 760px;
+    padding: 56px var(--page-gutter) 36px;
     border: none;
-    height: 568px;
+  }
+
+  @media (max-width: 599px) {
+    min-height: 620px;
+    padding-top: 59px;
   }
 }

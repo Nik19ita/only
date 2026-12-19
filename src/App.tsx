@@ -1,9 +1,9 @@
-import Circul from "./components/Circul/Circul";
-import Dates from "./components/Dates/Dates";
-import Paging from "./components/Paging/Paging";
-import SwipperWraper from "./components/SwiperWraper/SwiperWraper";
-import Title from "./components/Title/Title";
-import TwoLine from "./components/TwoLine/TwoLine";
+import Circul from "./Components/Circul/Circul";
+import Dates from "./Components/Dates/Dates";
+import Paging from "./Components/Paging/Paging";
+import SwipperWraper from "./Components/SwiperWraper/SwiperWraper";
+import Title from "./Components/Title/Title";
+import TwoLine from "./Components/TwoLine/TwoLine";
 
 const App = () => {
   return (

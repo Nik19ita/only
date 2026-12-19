@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 import { FC, useEffect, useState } from "react";
 import data from "../../Copyright.ts";
 import { useAppSelector } from "../../hooks/ReduxHook";
@@ -14,14 +13,14 @@ const DateNumber: FC<IDateNumberProps> = ({ numberComponent }) => {
   const [dateNumber, setDateNumber] = useState(data[0][numberData]);
 
   useEffect(() => {
-    if (data[activePage - 1][numberData] > dateNumber) {
-      console.log(dateNumber);
-      dateNumber !== data[activePage - 1][numberData] &&
-        setTimeout(setDateNumber, 30, dateNumber + 1);
-    } else {
-      dateNumber !== data[activePage - 1][numberData] &&
-        setTimeout(setDateNumber, 30, dateNumber - 1);
-    }
+    const target = data[activePage - 1][numberData];
+    if (target === dateNumber) return;
+
+    const timeout = window.setTimeout(() => {
+      setDateNumber((current) => current + Math.sign(target - current));
+    }, 30);
+
+    return () => window.clearTimeout(timeout);
   }, [dateNumber, numberComponent, numberData, activePage]);
 
   return (
